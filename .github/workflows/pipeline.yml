@@ -225,7 +225,7 @@ jobs:
       - name: skip when no AWS account is wired to this environment
         if: env.ROLE_ARN == ''
         run: echo "No AWS role configured for staging; image ${{ github.sha }} passed every gate and would deploy here."
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         if: env.ROLE_ARN != ''
         with:
           role-to-assume: ${{ env.ROLE_ARN }}
@@ -260,7 +260,7 @@ jobs:
       - name: skip when no AWS account is wired to this environment
         if: env.ROLE_ARN == ''
         run: echo "No AWS role configured for production; image ${{ github.sha }} passed every gate and would deploy here."
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         if: env.ROLE_ARN != ''
         with:
           role-to-assume: ${{ env.ROLE_ARN }}
